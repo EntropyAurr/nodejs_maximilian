@@ -3,12 +3,13 @@ const express = require("express");
 const bodyParser = require("body-parser");
 // const { engine: expressHbs } = require("express-handlebars");
 
-const adminRoutes = require("./routes/admin");
-const shopRoutes = require("./routes/shop");
-
 const errorController = require("./controllers/error");
+const db = require("./util/database");
 
 const app = express();
+
+const adminRoutes = require("./routes/admin");
+const shopRoutes = require("./routes/shop");
 
 // app.set("view engine", "pug");
 // app.engine("handlebars", expressHbs({ layoutsDir: "views/layouts/", defaultLayout: "main-layout" }));
