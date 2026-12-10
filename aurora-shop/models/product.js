@@ -1,27 +1,33 @@
-const Cart = require("./cart");
+const { DataTypes } = require("sequelize");
 
-const db = require("../util/database");
+const sequelize = require("../util/database");
 
-module.exports = class Product {
-  constructor(id, title, imageUrl, price, description) {
-    this.id = id;
-    this.title = title;
-    this.imageUrl = imageUrl;
-    this.price = price;
-    this.description = description;
-  }
+const Product = sequelize.define("product", {
+  id: {
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    allowNull: false,
+    autoIncrement: true,
+  },
 
-  save() {
-    return db.execute("INSERT INTO products (title, imageUrl, price, description) VALUES (?, ?, ?, ?)", [this.title, this.imageUrl, this.price, this.description]);
-  }
+  title: {
+    type: DataTypes.STRING,
+  },
 
-  static deleteById(id) {}
+  imageUrl: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
 
-  static fetchAll() {
-    return db.execute("SELECT * FROM products");
-  }
+  price: {
+    type: DataTypes.DOUBLE,
+    allowNull: false,
+  },
 
-  static findById(id) {
-    return db.execute("SELECT * FROM products WHERE products.id = ?", [id]);
-  }
-};
+  description: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
+});
+
+module.exports = Product;
